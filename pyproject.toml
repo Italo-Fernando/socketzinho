@@ -56,6 +56,10 @@ select = ['I', 'F', 'E', 'W', 'PL', 'PT', 'FAST']
 preview = true
 quote-style = 'single'
 
+[tool.typos.files]
+# Markdown é prosa (em português); não faz sentido passar pelo corretor.
+extend-exclude = ['*.md']
+
 [tool.typos.default.extend-words]
 # Palavras em português que o typos confunde com erros de inglês.
 atual = 'atual'
