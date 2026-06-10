@@ -23,4 +23,6 @@ COPY assets/ ./assets/
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+# Forma shell para que ${PORT} (injetado pelo Render) seja expandido.
+# Em local/Docker puro cai no 8000 por padrão.
+CMD uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}

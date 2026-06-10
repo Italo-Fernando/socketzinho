@@ -1,0 +1,11 @@
+# Blueprint do Render: descreve o serviço para deploy automático.
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: socketzinho
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    # Render injeta a env PORT; o Dockerfile pega CMD.
+    autoDeploy: true
+    healthCheckPath: /duplex
