@@ -100,20 +100,6 @@ ela é descartada sem interromper o envio para as demais.
 
 ---
 
-## Stack
-
-| Camada      | Tecnologia                          |
-|-------------|-------------------------------------|
-| Servidor    | FastAPI + Uvicorn                   |
-| Cliente     | Brython (Python no navegador)       |
-| Templates   | Jinja2                              |
-| Lint/Format | Ruff + typos                        |
-| Testes      | pytest, pytest-asyncio, pytest-cov  |
-| Tasks       | taskipy                             |
-| Container   | Docker (Python 3.14-slim)           |
-
----
-
 ## Como rodar
 
 Requer **Python 3.14+** e [Poetry](https://python-poetry.org/).
@@ -145,12 +131,8 @@ poetry run task format   # ruff check --fix + ruff format
 poetry run task test     # lint + pytest com cobertura
 ```
 
-Os testes rodam em **ordem aleatória** (`pytest-random-order`) de propósito:
-como o `ConnectionManager` é um singleton global, embaralhar a ordem expõe
-qualquer dependência acidental de estado entre testes.
-
 ---
 
 <p align="center">
-  Feito enquanto eu aprendia como WebSockets funcionam. 🧦
+  Feito enquanto eu aprendia como WebSockets funcionam. 
 </p>

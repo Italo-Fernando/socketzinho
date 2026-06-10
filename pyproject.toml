@@ -17,6 +17,11 @@ dependencies = [
 ]
 
 
+[tool.poetry]
+# socketzinho é uma aplicação, não uma biblioteca para publicar: o Poetry só
+# gerencia dependências, sem tentar instalar o projeto como pacote.
+package-mode = false
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
