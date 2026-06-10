@@ -1,0 +1,25 @@
+[project]
+name = "socketzinho"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Piquerido",email = "main.italofernando@gmail.com"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.136.3,<0.137.0)",
+    "uvicorn[standard] (>=0.49.0,<0.50.0)",
+    "jinja2 (>=3.1.6,<4.0.0)",
+    "aiofiles (>=25.1.0,<26.0.0)",
+    "websockets (>=16.0,<17.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "httpx (>=0.28.1,<0.29.0)"
+]
