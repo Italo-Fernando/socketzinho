@@ -31,3 +31,36 @@ jobs:
 
       - name: Rodar testes com cobertura
         run: poetry run pytest -x --cov=app --random-order
+
+  # Só roda se o job `test` passar e o evento for um push na branch dev.
+  # Abre (ou reaproveita) um PR de dev para prd e para master.
+  abrir-prs:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Abrir PRs dev -> prd e master
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for base in prd master; do
+            existente=$(gh pr list --head dev --base "$base" --state open \
+              --json number --jq '.[].number')
+            if [ -n "$existente" ]; then
+              echo "PR dev -> $base já aberto (#$existente), pulando."
+            else
+              gh pr create \
+                --base "$base" \
+                --head dev \
+                --title "Merge dev em $base" \
+                --body "PR automático aberto pela CI após os testes passarem na dev." \
+                && echo "PR dev -> $base criado." \
+                || echo "Sem PR para $base (talvez não haja commits novos)."
+            fi
+          done
