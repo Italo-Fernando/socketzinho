@@ -1,13 +1,104 @@
 {% extends "base.html" %}
 
 {%block script %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script type="text/python" src="./static/duplex.py"></script>
+<style>
+    body {
+        background: #1a1b26;
+        margin: 0;
+        padding: 24px;
+        min-height: 100vh;
+        box-sizing: border-box;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+    #terminal {
+        width: 100%;
+        max-width: 1400px;
+        height: calc(100vh - 48px);
+        display: flex;
+        flex-direction: column;
+        background: #0d0e14;
+        border: 1px solid #2a2c3a;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    .titlebar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: #16171f;
+        border-bottom: 1px solid #2a2c3a;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+    .titlebar .title {
+        margin-left: 8px;
+        color: #6b7089;
+        font-size: 13px;
+    }
+    #chat {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #c0caf5;
+    }
+    .row { display: flex; margin-bottom: 2px; }
+    .row.mine { justify-content: flex-end; }
+    .row.other { justify-content: flex-start; }
+    .row.system { justify-content: center; }
+    .line { max-width: 75%; white-space: pre-wrap; word-break: break-word; }
+    .row.mine .line { text-align: right; }
+    .prompt { font-weight: 700; }
+    .prompt.mine { color: #9ece6a; }
+    .prompt.other { color: #7dcfff; }
+    .msg { color: #c0caf5; }
+    .line.system { color: #565f89; font-style: italic; }
+    #inputline {
+        display: flex;
+        align-items: center;
+        padding: 12px 14px;
+        border-top: 1px solid #2a2c3a;
+        background: #0d0e14;
+    }
+    #inputprompt { color: #9ece6a; font-weight: 700; white-space: pre; }
+    #text {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #c0caf5;
+        font-family: inherit;
+        font-size: 14px;
+        caret-color: #9ece6a;
+    }
+    #send { display: none; }
+</style>
 {% endblock %}
 
 {%block content %}
-    <div id="chat" style="overflow-y: scroll; height: 400px;">
-
+    <div id="terminal">
+        <div class="titlebar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="title">socketzinho — duplex chat</span>
+        </div>
+        <div id="chat"></div>
+        <div id="inputline">
+            <span id="inputprompt"></span>
+            <input id="text" type="text" autocomplete="off" autofocus>
+            <button id="send">Enviar</button>
+        </div>
     </div>
-    <textarea  id="text" cols="100" rows="5"></textarea>
-    <button id="send">Enviar</button>
 {% endblock %}

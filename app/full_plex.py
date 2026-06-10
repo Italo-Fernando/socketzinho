@@ -1,3 +1,4 @@
+import json
 from fastapi import APIRouter,Request, WebSocket, WebSocketDisconnect
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
@@ -16,8 +17,13 @@ def route(request: Request):
 
 
 @full_router.websocket('/ws/duplex/{user}')
-async def push_endpoint(websocket : WebSocket):
-    await ws_manager.connect(websocket)
+async def push_endpoint(websocket : WebSocket, user: str):
+    await websocket.accept()
+    if ws_manager.is_taken(user):
+        await websocket.send_text(json.dumps({'type': 'error', 'reason': 'name_taken'}))
+        await websocket.close()
+        return
+    ws_manager.register(websocket, user)
     try:
         while True:
             data = await websocket.receive_text()
