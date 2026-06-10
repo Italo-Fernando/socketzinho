@@ -1,0 +1,12 @@
+.venv/
+venv/
+.git/
+.vscode/
+__pycache__/
+**/__pycache__/
+*.pyc
+tests/
+.pytest_cache/
+app.py
+.dockerignore
+Dockerfile

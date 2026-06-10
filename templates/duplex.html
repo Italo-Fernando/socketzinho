@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {%block script %}
+<link rel="icon" type="image/png" href="/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script type="text/python" src="./static/duplex.py"></script>
@@ -36,12 +37,13 @@
         background: #16171f;
         border-bottom: 1px solid #2a2c3a;
     }
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot.red { background: #ff5f56; }
-    .dot.yellow { background: #ffbd2e; }
-    .dot.green { background: #27c93f; }
+    .titlebar .logo {
+        height: 26px;
+        width: auto;
+        display: block;
+    }
     .titlebar .title {
-        margin-left: 8px;
+        margin-left: 4px;
         color: #6b7089;
         font-size: 13px;
     }
@@ -96,7 +98,7 @@
 {%block content %}
     <div id="terminal">
         <div class="titlebar">
-            <span class="dot green"></span>
+            <img class="logo" src="/assets/logo.png" alt="socketzinho">
             <span class="title">socketzinho: duplex chat</span>
             <span id="online"></span>
         </div>

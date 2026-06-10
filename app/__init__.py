@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+
 # Rotas desativadas por ora — o foco atual é o chat duplex.
 # from .static import static_router
 # from .dynamic import dynamic_router
@@ -9,9 +10,15 @@ from .full_plex import full_router
 app = FastAPI()
 
 app.mount(
-    "/static",
-    StaticFiles(directory="static"),
-    name="static",
+    '/static',
+    StaticFiles(directory='static'),
+    name='static',
+)
+
+app.mount(
+    '/assets',
+    StaticFiles(directory='assets'),
+    name='assets',
 )
 
 # app.include_router(static_router)
