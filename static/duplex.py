@@ -1,29 +1,19 @@
-from browser import websocket, window, document, prompt, html, bind
+from browser import websocket, window, document, html, bind
 import json
 
 nome = None
 ws = None
-
-@bind('#send', 'click')
-def send_message(evt):
-    text = document['text'].value.strip()
-    if not text:
-        return
-    ws.send(json.dumps({'type': 'message', 'user': nome, 'text': text}))
-    document['text'].value = ''
-
-@bind('#text', 'keydown')
-def on_key(evt):
-    if evt.key == 'Enter':
-        evt.preventDefault()
-        send_message(evt)
-
-def on_open(event):
-    ws.send(json.dumps({'type': 'join', 'user': nome}))
+state = 'login'   # 'login' | 'connecting' | 'chat'
 
 def scroll_down():
     chat = document['chat']
     chat.scrollTop = chat.scrollHeight - chat.clientHeight
+
+def print_line(text, cls='line info'):
+    row = html.DIV(Class='row')
+    row <= html.DIV(text, Class=cls)
+    document['chat'] <= row
+    scroll_down()
 
 def add_message(data):
     mine = data['user'] == nome
@@ -45,32 +35,68 @@ def add_system(text):
     document['chat'] <= row
     scroll_down()
 
-def on_message(event):
-    data = json.loads(event.data)
-    if data['type'] == 'error':
-        if data['reason'] == 'name_taken':
-            window.alert(f'O nome "{nome}" já está em uso. Escolha outro.')
-            ask_name()
+@bind('#text', 'keydown')
+def on_key(evt):
+    if evt.key != 'Enter':
         return
-    if data['type'] == 'join':
+    evt.preventDefault()
+    value = document['text'].value.strip()
+    if state == 'login':
+        do_login(value)
+    elif state == 'chat':
+        send_text(value)
+
+def send_text(text):
+    if not text:
+        return
+    ws.send(json.dumps({'type': 'message', 'user': nome, 'text': text}))
+    document['text'].value = ''
+
+def do_login(name):
+    if not name:
+        return
+    document['text'].value = ''
+    connect(name)
+
+def connect(name):
+    global nome, ws, state
+    nome = name
+    state = 'connecting'
+    document['inputprompt'].textContent = 'connecting... '
+    proto = 'wss' if window.location.protocol == 'https:' else 'ws'
+    ws = websocket.WebSocket(f'{proto}://{window.location.host}/ws/duplex/{name}')
+    ws.bind('message', on_message)
+
+def update_online(data):
+    if 'online' in data:
+        document['online'].textContent = f"{data['online']} online"
+
+def on_message(event):
+    global state
+    data = json.loads(event.data)
+    update_online(data)
+    if data['type'] == 'welcome':
+        state = 'chat'
+        document['inputprompt'].textContent = f'{nome}@socketzinho:~$ '
+        print_line(f'Conectado como {nome}. Digite uma mensagem e pressione Enter.')
+    elif data['type'] == 'error':
+        if data['reason'] == 'name_taken':
+            print_line(f'erro: o nome "{nome}" já está em uso. escolha outro.', 'line error')
+            reset_login()
+    elif data['type'] == 'join':
         add_system(f"{data['user']} entrou")
+    elif data['type'] == 'leave':
+        add_system(f"{data['user']} saiu")
     else:
         add_message(data)
 
-def connect(name):
-    global nome, ws
-    nome = name
-    document['inputprompt'].textContent = f'{name}@socketzinho:~$ '
-    ws = websocket.WebSocket(f'ws://{window.location.host}/ws/duplex/{name}')
-    ws.bind('message', on_message)
-    ws.bind('open', on_open)
+def reset_login():
+    global state
+    state = 'login'
+    document['inputprompt'].textContent = 'login as: '
+    document['text'].focus()
 
-def ask_name():
-    name = prompt('Digite seu nickname:')
-    name = name.strip() if name else ''
-    if not name:
-        ask_name()
-        return
-    connect(name)
-
-ask_name()
+# boot
+print_line('socketzinho v1.0 — duplex chat anônimo')
+print_line('digite um nickname para entrar na sala.')
+reset_login()

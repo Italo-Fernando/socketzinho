@@ -45,6 +45,11 @@
         color: #6b7089;
         font-size: 13px;
     }
+    #online {
+        margin-left: auto;
+        color: #9ece6a;
+        font-size: 12px;
+    }
     #chat {
         flex: 1;
         overflow-y: auto;
@@ -64,6 +69,8 @@
     .prompt.other { color: #7dcfff; }
     .msg { color: #c0caf5; }
     .line.system { color: #565f89; font-style: italic; }
+    .line.info { color: #565f89; }
+    .line.error { color: #f7768e; font-weight: 700; }
     #inputline {
         display: flex;
         align-items: center;
@@ -89,10 +96,9 @@
 {%block content %}
     <div id="terminal">
         <div class="titlebar">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
             <span class="dot green"></span>
-            <span class="title">socketzinho — duplex chat</span>
+            <span class="title">socketzinho: duplex chat</span>
+            <span id="online"></span>
         </div>
         <div id="chat"></div>
         <div id="inputline">
