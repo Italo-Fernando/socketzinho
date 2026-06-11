@@ -6,6 +6,7 @@
 
 <p align="center">
   Um chat anônimo de terminal — o resultado prático do meu estudo sobre WebSockets.
+  https://socketzinho.onrender.com/duplex
 </p>
 
 ---

@@ -1,7 +1,14 @@
 import json
+from http import HTTPStatus
 
 import pytest
 from fastapi import WebSocketDisconnect
+
+
+def test_redirect_endpoint(client):
+    resp = client.get('/', follow_redirects=False)
+    assert resp.status_code == HTTPStatus.TEMPORARY_REDIRECT
+    assert resp.headers['location'] == '/duplex'
 
 
 def recv(ws):
@@ -19,7 +26,7 @@ def recv_until(ws, type_):
 
 def test_get_duplex_page(client):
     resp = client.get('/duplex')
-    assert resp.status_code == 200
+    assert resp.status_code == HTTPStatus.OK
     assert 'duplex chat' in resp.text
 
 

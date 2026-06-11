@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 # Rotas desativadas por ora — o foco atual é o chat duplex.
@@ -20,6 +21,13 @@ app.mount(
     StaticFiles(directory='assets'),
     name='assets',
 )
+
+
+@app.get('/')
+async def redirect_function():
+    endpoint = '/duplex'
+    return RedirectResponse(url=endpoint)
+
 
 # app.include_router(static_router)
 # app.include_router(dynamic_router)
